@@ -1,0 +1,1240 @@
+
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Invitation & Gift Studio (ချစ်ခြင်းလက်ဆောင်) — Order Form</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Montserrat, Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            card: '#FFFFFF',
+            gold: '#C59B27',
+            goldLight: '#F6EED6',
+            rose: '#B76E79',
+            roseLight: '#F9ECEE',
+            navy: '#1E242B',
+            navySoft: '#2D3640',
+            ink: '#1E242B',
+            muted: '#64707D',
+          },
+          fontFamily: {
+            serifDisplay: ['"Playfair Display"', 'Pyidaungsu', '"Noto Sans Myanmar"', 'serif'],
+            sansUI: ['Montserrat', 'Pyidaungsu', '"Noto Sans Myanmar"', 'sans-serif'],
+            myanmar: ['Pyidaungsu', '"Noto Sans Myanmar"', 'Montserrat', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(30, 36, 43, 0.08)',
+            goldGlow: '0 12px 28px -8px rgba(197, 155, 39, 0.28)',
+            roseGlow: '0 12px 28px -8px rgba(183, 110, 121, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography and warm editorial cream background */
+    body {
+      background-color: #FAF6F0;
+      color: #1E242B;
+      font-family: 'Montserrat', 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle decorative gold/rose ambient radial glow */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(197, 155, 39, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(183, 110, 121, 0.08) 0%, transparent 40%);
+    }
+
+    /* Smooth card transitions */
+    .package-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Custom scrollbar for modal on small viewports */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(30, 36, 43, 0.2);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen antialiased selection:bg-gold/20 selection:text-navy">
+
+  <!-- Top Navigation / Studio Header -->
+  <header class="border-b border-navy/10 bg-white/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Brand Emblem -->
+        <div class="w-10 h-10 rounded-full bg-navy text-gold flex items-center justify-center font-serifDisplay font-bold text-lg shadow-sm shrink-0 border border-gold/40">
+          ✦
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serifDisplay font-bold text-base sm:text-lg text-navy tracking-tight truncate">
+              Digital Invitation &amp; Gift Studio
+            </h1>
+            <span class="text-xs sm:text-sm font-semibold text-gold bg-goldLight/80 px-2.5 py-0.5 rounded-full border border-gold/30">
+              ချစ်ခြင်းလက်ဆောင်
+            </span>
+          </div>
+          <p id="headerSubtitle" class="text-xs text-muted truncate">
+            မင်္ဂလာဖိတ်စာ &amp; မွေးနေ့ / နှစ်ပတ်လည် Digital Gift မှာယူလွှာ
+          </p>
+        </div>
+      </div>
+
+      <!-- Bilingual Toggle (Burmese / English) -->
+      <div class="flex items-center bg-cream p-1 rounded-full border border-navy/15 shrink-0" role="group" aria-label="Language Selector">
+        <button
+          type="button"
+          id="btnLangMy"
+          onclick="setLanguage('my')"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-navy text-white shadow-sm"
+        >
+          မြန်မာ
+        </button>
+        <button
+          type="button"
+          id="btnLangEn"
+          onclick="setLanguage('en')"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition text-navy hover:bg-white/70"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-navy/10 relative overflow-hidden">
+      <div class="hidden sm:block absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gold/10 pointer-events-none"></div>
+      <div class="hidden sm:block absolute -left-10 -bottom-14 w-44 h-44 rounded-full bg-rose/10 pointer-events-none"></div>
+
+      <div class="relative max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold mb-2">
+          <span class="w-6 h-[1.5px] bg-gold inline-block"></span>
+          <span id="heroEyebrow">Bespoke Digital Order Form • ချစ်ခြင်းလက်ဆောင်</span>
+        </div>
+        <h2 id="heroTitle" class="font-serifDisplay text-2xl sm:text-3xl md:text-4xl font-bold text-navy leading-snug">
+          စိတ်ကြိုက် Digital ဖိတ်စာနှင့် အမှတ်တရ လက်ဆောင် မှာယူရန်
+        </h2>
+        <p id="heroDesc" class="mt-2.5 text-sm sm:text-base text-muted leading-relaxed">
+          ဝန်ဆောင်မှုအမျိုးအစားနှင့် Package ကို ရွေးချယ်ပြီး ထပ်တိုး Add-on များ တွဲဖက်နိုင်ပါသည်။ စျေးနှုန်းကို အလိုအလျောက် တွက်ချက်ပေးပြီး Viber / Messenger / TikTok DM တွင် တစ်ချက်နှိပ် ကူးထည့်ပို့နိုင်သော Order Summary ထုတ်ပေးပါမည်။
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Layout: Left Form + Right Sticky Price Summary -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Left Column: Steps 1 - 3 (8 cols on desktop) -->
+      <div class="lg:col-span-8 space-y-7">
+
+        <!-- STEP 1: Service Type Selector -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-soft border border-navy/10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 id="step1Title" class="font-bold text-base sm:text-lg text-navy">
+                ဝန်ဆောင်မှု အမျိုးအစား ရွေးချယ်ပါ
+              </h3>
+              <p id="step1Sub" class="text-xs sm:text-sm text-muted">
+                ရွေးချယ်မှုအလိုက် သက်ဆိုင်ရာ Package များ ပြောင်းလဲပြသပေးပါမည်
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Wedding Option -->
+            <button
+              type="button"
+              id="serviceWeddingBtn"
+              onclick="selectService('wedding')"
+              class="text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-gold bg-goldLight/35 shadow-sm"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xl" aria-hidden="true">💍</span>
+                <span id="weddingBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-navy text-gold">
+                  ရွေးချယ်ထားသည်
+                </span>
+              </div>
+              <div class="font-bold text-sm sm:text-base text-navy">
+                Digital Wedding Invitation
+              </div>
+              <div class="text-xs sm:text-sm text-muted mt-0.5">
+                မင်္ဂလာဖိတ်စာ (RSVP &amp; KPay/Wave QR)
+              </div>
+            </button>
+
+            <!-- Gift Option -->
+            <button
+              type="button"
+              id="serviceGiftBtn"
+              onclick="selectService('gift')"
+              class="text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-navy/15 bg-cream/60 hover:border-rose/60"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xl" aria-hidden="true">🎁</span>
+                <span id="giftBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-muted border border-navy/10 hidden">
+                  ရွေးချယ်ထားသည်
+                </span>
+              </div>
+              <div class="font-bold text-sm sm:text-base text-navy">
+                Birthday &amp; Anniversary Digital Gift
+              </div>
+              <div class="text-xs sm:text-sm text-muted mt-0.5">
+                မွေးနေ့ / နှစ်ပတ်လည် / ချော့မော့စာ လက်ဆောင်
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: Dynamic Package Tier Cards -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-soft border border-navy/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h3 id="step2Title" class="font-bold text-base sm:text-lg text-navy">
+                  Package Tier ရွေးချယ်ပါ
+                </h3>
+                <p id="step2Sub" class="text-xs sm:text-sm text-muted">
+                  စျေးနှုန်းနှင့် ပါဝင်သော Feature များကို နှိုင်းယှဉ်ရွေးချယ်နိုင်ပါသည်
+                </p>
+              </div>
+            </div>
+            <span id="activeCategoryPill" class="text-xs font-semibold px-3 py-1 rounded-full bg-goldLight text-navy border border-gold/40">
+              Wedding Packages
+            </span>
+          </div>
+
+          <!-- Packages Container (Dynamically rendered by JS) -->
+          <div id="packagesContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- STEP 3: Optional Add-on Services -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-soft border border-navy/10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 id="step3Title" class="font-bold text-base sm:text-lg text-navy">
+                ထပ်တိုး Add-on Services (Optional)
+              </h3>
+              <p id="step3Sub" class="text-xs sm:text-sm text-muted">
+                လိုအပ်သော Add-on များကို ရွေးချယ်ပါက စုစုပေါင်းစျေးနှုန်းတွင် အလိုအလျောက် ပေါင်းထည့်ပေးပါမည်
+              </p>
+            </div>
+          </div>
+
+          <div id="addonsContainer" class="space-y-3"></div>
+
+          <!-- Revision Note -->
+          <div id="revisionNoteBox" class="mt-4 p-3.5 rounded-2xl bg-cream border border-gold/30 text-xs sm:text-sm text-navy/90 flex items-start gap-2.5">
+            <span class="text-gold font-bold mt-0.5" aria-hidden="true">ℹ</span>
+            <p id="revisionNoteText">
+              မှတ်ချက် — Revision ကျော်လွန်ပြင်ဆင်ခြင်း စျေးနှုန်းမှာ 5,000 – 10,000 MMK အတိုင်းအတာ ဖြစ်ပြီး ဤ Form တွက်ချက်မှုတွင် စံသတ်မှတ် <strong>5,000 MMK</strong> အဖြစ် တွက်ချက်ပြထားပါသည်။
+            </p>
+          </div>
+        </section>
+
+        <!-- STEP 4: Customer Contact & Event / Gift Details -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-soft border border-navy/10">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-8 h-8 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 id="step4Title" class="font-bold text-base sm:text-lg text-navy">
+                ဆက်သွယ်ရန် အချက်အလက် နှင့် ဖိတ်စာ/လက်ဆောင် အသေးစိတ်
+              </h3>
+              <p id="step4Sub" class="text-xs sm:text-sm text-muted">
+                အမည်နှင့် ဆက်သွယ်ရန် ဖုန်း/Viber/Messenger Link ကို မဖြစ်မနေ ဖြည့်သွင်းပေးပါ
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Customer Name (Required) -->
+            <div>
+              <label for="customerName" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                <span id="labelName">မှာယူသူ အမည် (Customer Name)</span> <span class="text-rose">*</span>
+              </label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                required
+                placeholder="ဥပမာ — မောင်အောင် / Ko Ko / Aye Chan"
+                class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-navy/20 bg-cream/40 focus:bg-white focus:outline-none focus:border-gold text-sm text-navy transition"
+              />
+              <p id="errorName" class="hidden text-xs text-rose font-medium mt-1">
+                ကျေးဇူးပြု၍ မှာယူသူ အမည်ကို ဖြည့်သွင်းပေးပါ။
+              </p>
+            </div>
+
+            <!-- Phone / Viber / Messenger Link (Required) -->
+            <div>
+              <label for="customerContact" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                <span id="labelContact">ဖုန်းနံပါတ် / Viber / Messenger Link</span> <span class="text-rose">*</span>
+              </label>
+              <input
+                type="text"
+                id="customerContact"
+                name="customerContact"
+                required
+                placeholder="ဥပမာ — 09xxxxxxxxx / Viber: 09... / m.me/username"
+                class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-navy/20 bg-cream/40 focus:bg-white focus:outline-none focus:border-gold text-sm text-navy transition"
+              />
+              <p id="errorContact" class="hidden text-xs text-rose font-medium mt-1">
+                ကျေးဇူးပြု၍ ဖုန်းနံပါတ် သို့မဟုတ် Viber / Messenger Link ကို ဖြည့်သွင်းပေးပါ။
+              </p>
+            </div>
+
+            <!-- Event / Gift Details (Optional) -->
+            <div>
+              <label for="eventDetails" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                <span id="labelDetails">ဖိတ်စာ / လက်ဆောင်ထဲ ထည့်လိုသော အချက်အလက်များ (Optional)</span>
+              </label>
+              <textarea
+                id="eventDetails"
+                name="eventDetails"
+                rows="4"
+                placeholder="စုံတွဲ/မွေးနေ့ရှင် အမည်၊ ပွဲရက်/အချိန်၊ နေရာ၊ KPay/Wave QR အချက်အလက်၊ ဆုတောင်းစာ/တောင်းပန်စာ၊ သီချင်း သို့မဟုတ် Theme စိတ်ကြိုက် မှတ်ချက်များ..."
+                class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/40 focus:bg-white focus:outline-none focus:border-gold text-sm text-navy transition resize-y"
+              ></textarea>
+            </div>
+
+            <!-- Photo / Video / QR Delivery Method Selector (Optional) -->
+            <div>
+              <label for="mediaDelivery" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                <span id="labelMedia">ဓာတ်ပုံ / Video / QR ပုံ ပေးပို့မည့် နည်းလမ်း (Optional)</span>
+              </label>
+              <select
+                id="mediaDelivery"
+                name="mediaDelivery"
+                onchange="handleMediaDeliveryChange()"
+                class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-navy/20 bg-cream/40 focus:bg-white focus:outline-none focus:border-gold text-sm text-navy transition"
+              >
+                <option value="chat_after_confirm">
+                  Order အတည်ပြုပြီးမှ Viber / Telegram / Messenger မှ ပို့ပါမည်
+                </option>
+                <option value="gdrive_link">
+                  Google Drive / Cloud Link ဖြင့် မျှဝေပါမည်
+                </option>
+                <option value="direct_chat_upload">
+                  Direct File Upload အစား Chat / Drive မှ တိုက်ရိုက် ပို့ပေးပါမည်
+                </option>
+              </select>
+              <p id="mediaDeliveryNote" class="text-xs text-muted mt-1.5">
+                Order Confirm ဖြစ်ပြီးနောက် သတ်မှတ်ထားသော Viber / Telegram / Messenger မှတစ်ဆင့် ပုံနှင့် Video များကို လွယ်ကူစွာ ပေးပို့နိုင်ပါသည်။
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Sticky Price Calculator & Submit (4 cols on desktop) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+        <div class="bg-navy text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-gold/30">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Live Price Estimate</span>
+              <h3 id="summaryTitle" class="font-serifDisplay text-xl font-bold text-white mt-0.5">
+                စျေးနှုန်း အကျဉ်းချုပ်
+              </h3>
+            </div>
+            <span class="text-2xl" aria-hidden="true">🧾</span>
+          </div>
+
+          <!-- Selected Service & Package -->
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span id="summaryServiceLabel" class="text-white/70 text-xs sm:text-sm">ဝန်ဆောင်မှု:</span>
+              <span id="summaryServiceVal" class="font-semibold text-right text-goldLight">
+                Digital Wedding Invitation
+              </span>
+            </div>
+
+            <div class="flex items-start justify-between gap-2 pt-1 border-t border-white/10">
+              <div>
+                <div id="summaryPkgLabel" class="text-white/70 text-xs">ရွေးချယ်ထားသော Package:</div>
+                <div id="summaryPkgName" class="font-bold text-white text-sm sm:text-base mt-0.5">
+                  Package B ⭐ (Signature — Best Seller)
+                </div>
+              </div>
+              <div id="summaryBasePrice" class="font-bold text-gold text-sm sm:text-base whitespace-nowrap">
+                85,000 MMK
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Add-ons Breakdown -->
+          <div class="mt-4 pt-3.5 border-t border-white/10">
+            <div id="summaryAddonsHeading" class="text-xs text-white/70 mb-2">
+              ထပ်တိုး Add-ons:
+            </div>
+            <ul id="summaryAddonsList" class="space-y-1.5 text-xs sm:text-sm">
+              <li id="noAddonsText" class="text-white/50 italic">Add-on ရွေးချယ်ထားခြင်း မရှိပါ</li>
+            </ul>
+          </div>
+
+          <!-- Total Estimated Price -->
+          <div class="mt-5 pt-4 border-t border-gold/30 flex items-baseline justify-between gap-2">
+            <span id="summaryTotalLabel" class="text-sm font-semibold text-white/90">
+              ခန့်မှန်း စုစုပေါင်း:
+            </span>
+            <span id="summaryTotalPrice" class="font-serifDisplay text-2xl sm:text-3xl font-bold text-gold">
+              85,000 MMK
+            </span>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="submitOrderBtn"
+            class="mt-5 w-full py-3.5 px-5 rounded-2xl bg-gold hover:bg-[#d4aa32] active:scale-[0.99] text-navy font-bold text-sm sm:text-base shadow-goldGlow transition flex items-center justify-center gap-2"
+          >
+            <span aria-hidden="true">💌</span>
+            <span id="submitBtnText">Order Summary ထုတ်ယူရန်</span>
+          </button>
+
+          <p id="summaryFootnote" class="text-[11px] text-white/60 text-center mt-3 leading-relaxed">
+            နှိပ်ပြီးနောက် Viber / Messenger / TikTok DM တွင် တိုက်ရိုက် ကူးထည့်ပို့နိုင်သော Order Summary ထွက်လာပါမည်။
+          </p>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <!-- Order Summary Modal -->
+  <div
+    id="orderModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/65 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center text-base">✓</span>
+          <div>
+            <h4 id="modalTitle" class="font-bold text-base sm:text-lg">
+              Order Summary အဆင်သင့် ဖြစ်ပါပြီ
+            </h4>
+            <p id="modalSubtitle" class="text-xs text-white/70">
+              အောက်ပါ စာသားကို ကူးယူပြီး Viber / Messenger / TikTok DM သို့ ပေးပို့နိုင်ပါသည်
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeOrderModal()"
+          aria-label="Close modal"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-4">
+        <!-- Confirmation Banner -->
+        <div id="modalConfirmBanner" class="p-3.5 rounded-2xl bg-goldLight/70 border border-gold/40 text-xs sm:text-sm text-navy font-medium">
+          မှာယူမှု အကျဉ်းချုပ်ကို တည်ဆောက်ပြီးပါပြီ။ အောက်ပါ Order Summary ကို Copy နှိပ်၍ ချစ်ခြင်းလက်ဆောင် သို့ ပေးပို့လိုက်ပါ။
+        </div>
+
+        <!-- Formatted Burmese Order Summary Box -->
+        <div>
+          <label for="generatedSummaryText" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+            Order Summary (Burmese)
+          </label>
+          <textarea
+            id="generatedSummaryText"
+            rows="12"
+            readonly
+            class="w-full p-4 rounded-2xl bg-cream border border-navy/15 text-xs sm:text-sm text-navy font-myanmar leading-relaxed focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Copy Feedback Toast inside Modal -->
+        <div id="copyStatusMsg" class="hidden text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl flex items-center gap-2">
+          <span>✅</span>
+          <span id="copyStatusText">Order Summary ကို Clipboard သို့ ကူးယူပြီးပါပြီ။</span>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-6 py-4 bg-cream/70 border-t border-navy/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeOrderModal()"
+          class="px-4 py-2.5 rounded-xl border border-navy/20 bg-white hover:bg-cream text-navy text-xs sm:text-sm font-semibold transition"
+        >
+          <span id="btnCloseModal">ပြန်ပြင်မည်</span>
+        </button>
+        <button
+          type="button"
+          id="copySummaryBtn"
+          onclick="copyOrderSummary()"
+          class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs sm:text-sm font-bold shadow-md transition flex items-center justify-center gap-2"
+        >
+          <span>📋</span>
+          <span id="btnCopySummary">Copy Order Summary</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Studio Packages & Add-ons Catalog Data
+     * Prices are denominated in Myanmar Kyat (MMK).
+     */
+    const CATALOG = {
+      wedding: {
+        id: 'wedding',
+        badgeLabelMy: 'Wedding Packages',
+        badgeLabelEn: 'Wedding Packages',
+        accent: 'gold',
+        packages: [
+          {
+            id: 'wedding-c',
+            tier: 'Package C',
+            nameMy: 'Package C (Essential)',
+            nameEn: 'Package C (Essential)',
+            price: 40000,
+            tag: null,
+            featuresMy: 'Template ၅ မျိုး • ၅ ပုံ • Map Link • ၁ လ Hosting',
+            featuresEn: '5 Templates • 5 Photos • Map Link • 1-Month Hosting',
+          },
+          {
+            id: 'wedding-b',
+            tier: 'Package B',
+            nameMy: 'Package B ⭐ (Signature — Best Seller)',
+            nameEn: 'Package B ⭐ (Signature — Best Seller)',
+            price: 85000,
+            tagMy: '⭐ BEST SELLER',
+            tagEn: '⭐ BEST SELLER',
+            featuresMy: 'Theme ညှိ • ၁၅ ပုံ + Story • Music & Countdown • Embedded Map • RSVP + KPay/Wave QR • ၃ လ Hosting',
+            featuresEn: 'Custom Theme • 15 Photos + Story • Music & Countdown • Embedded Map • RSVP + KPay/Wave QR • 3-Month Hosting',
+          },
+          {
+            id: 'wedding-a',
+            tier: 'Package A',
+            nameMy: 'Package A (VIP Custom)',
+            nameEn: 'Package A (VIP Custom)',
+            price: 180000,
+            tagMy: 'VIP',
+            tagEn: 'VIP',
+            featuresMy: '100% Custom UI & Animation • ၃၀ ပုံ + Video • Live Guestbook + Excel RSVP • Custom Domain (.com) + ၁ နှစ် Hosting',
+            featuresEn: '100% Custom UI & Animation • 30 Photos + Video • Live Guestbook + Excel RSVP • Custom Domain (.com) + 1-Year Hosting',
+          },
+        ],
+      },
+      gift: {
+        id: 'gift',
+        badgeLabelMy: 'Gift Packages',
+        badgeLabelEn: 'Gift Packages',
+        accent: 'rose',
+        packages: [
+          {
+            id: 'gift-c',
+            tier: 'Package C',
+            nameMy: 'Package C (Mini Gift)',
+            nameEn: 'Package C (Mini Gift)',
+            price: 20000,
+            tag: null,
+            featuresMy: 'Greeting Card • ၅ ပုံ • သီချင်း ၁ ပုဒ် • ၃ လ Hosting',
+            featuresEn: 'Greeting Card • 5 Photos • 1 Song • 3-Month Hosting',
+          },
+          {
+            id: 'gift-b',
+            tier: 'Package B',
+            nameMy: 'Package B ⭐ (Interactive Memory)',
+            nameEn: 'Package B ⭐ (Interactive Memory)',
+            price: 45000,
+            tagMy: '⭐ MOST POPULAR',
+            tagEn: '⭐ MOST POPULAR',
+            featuresMy: 'Interactive Effect (ဖယောင်းတိုင်မှုတ်/လက်ဆောင်ဖောက်) • ၁၅ ပုံ + Video/Voice • Print ထုတ်နိုင်သည့် QR Card • ၆ လ Hosting',
+            featuresEn: 'Interactive Effect (Candle Blow / Gift Unbox) • 15 Photos + Video/Voice • Printable QR Card • 6-Month Hosting',
+          },
+          {
+            id: 'gift-a',
+            tier: 'Package A',
+            nameMy: 'Package A (Bespoke Story)',
+            nameEn: 'Package A (Bespoke Story)',
+            price: 95000,
+            tagMy: 'BESPOKE',
+            tagEn: 'BESPOKE',
+            featuresMy: 'Custom Story / Mini Game • ၂၅ ပုံ + Video/Voice • Playlist + Password Lock • Custom Link + ၁ နှစ် Hosting',
+            featuresEn: 'Custom Story / Mini Game • 25 Photos + Video/Voice • Playlist + Password Lock • Custom Link + 1-Year Hosting',
+          },
+        ],
+      },
+    };
+
+    const ADDONS = [
+      {
+        id: 'custom-domain',
+        nameMy: 'Custom Domain (.com / .site)',
+        nameEn: 'Custom Domain (.com / .site)',
+        price: 55000,
+        noteMy: 'ကိုယ်ပိုင် Domain အမည်ဖြင့် ၁ နှစ် အသုံးပြုနိုင်ရန်',
+        noteEn: 'Custom domain name for 1 year',
+      },
+      {
+        id: 'extra-hosting',
+        nameMy: 'Hosting ၁ နှစ် ထပ်တိုးခြင်း',
+        nameEn: 'Hosting +1 Year Extension',
+        price: 15000,
+        noteMy: 'Website / Gift Link သက်တမ်း ၁ နှစ် ထပ်တိုးခြင်း',
+        noteEn: 'Extend hosting validity by +1 year',
+      },
+      {
+        id: 'extra-photos',
+        nameMy: 'ဓာတ်ပုံ ၁၀ ပုံ ထပ်တိုးခြင်း',
+        nameEn: 'Extra +10 Photos',
+        price: 10000,
+        noteMy: 'Package ပါ ပုံအရေအတွက်အပြင် ၁၀ ပုံ ထပ်မံထည့်သွင်းခြင်း',
+        noteEn: 'Add 10 additional photos beyond package limit',
+      },
+      {
+        id: 'extra-revision',
+        nameMy: 'Revision ကျော်လွန်ပြင်ဆင်ခြင်း (စံသတ်မှတ် 5,000 MMK)',
+        nameEn: 'Extra Revision (Calculated at 5,000 MMK base)',
+        price: 5000,
+        noteMy: '5,000 – 10,000 MMK အတိုင်းအတာ (စံသတ်မှတ် 5,000 MMK ဖြင့် တွက်ချက်ထားသည်)',
+        noteEn: '5,000 – 10,000 MMK range (calculated at 5,000 MMK standard base)',
+      },
+    ];
+
+    // Application state
+    const state = {
+      lang: 'my',
+      service: 'wedding',
+      selectedPackageId: {
+        wedding: 'wedding-b',
+        gift: 'gift-b',
+      },
+      selectedAddonIds: new Set(),
+    };
+
+    /**
+     * Format numbers in MMK with comma separators.
+     */
+    function formatMMK(amount) {
+      return Number(amount || 0).toLocaleString('en-US') + ' MMK';
+    }
+
+    /**
+     * Get currently selected package object based on active service.
+     */
+    function getActivePackage() {
+      const pkgId = state.selectedPackageId[state.service];
+      const list = CATALOG[state.service].packages;
+      return list.find((p) => p.id === pkgId) || list[1] || list[0];
+    }
+
+    /**
+     * Get array of selected add-on objects.
+     */
+    function getSelectedAddons() {
+      return ADDONS.filter((addon) => state.selectedAddonIds.has(addon.id));
+    }
+
+    /**
+     * Switch UI language between Burmese ('my') and English ('en').
+     */
+    function setLanguage(lang) {
+      state.lang = lang;
+
+      const btnMy = document.getElementById('btnLangMy');
+      const btnEn = document.getElementById('btnLangEn');
+
+      if (lang === 'my') {
+        btnMy.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition bg-navy text-white shadow-sm';
+        btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition text-navy hover:bg-white/70';
+      } else {
+        btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition bg-navy text-white shadow-sm';
+        btnMy.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition text-navy hover:bg-white/70';
+      }
+
+      applyLocalizedText();
+      renderPackages();
+      renderAddons();
+      updatePriceSummary();
+    }
+
+    /**
+     * Update static UI labels according to selected language.
+     */
+    function applyLocalizedText() {
+      const isMy = state.lang === 'my';
+
+      document.getElementById('headerSubtitle').textContent = isMy
+        ? 'မင်္ဂလာဖိတ်စာ & မွေးနေ့ / နှစ်ပတ်လည် Digital Gift မှာယူလွှာ'
+        : 'Digital Wedding Invitations & Birthday / Anniversary Gift Orders';
+
+      document.getElementById('heroEyebrow').textContent = isMy
+        ? 'Bespoke Digital Order Form • ချစ်ခြင်းလက်ဆောင်'
+        : 'Bespoke Digital Order Form • Chit Chin Lat Saung';
+
+      document.getElementById('heroTitle').textContent = isMy
+        ? 'စိတ်ကြိုက် Digital ဖိတ်စာနှင့် အမှတ်တရ လက်ဆောင် မှာယူရန်'
+        : 'Order Your Custom Digital Invitation or Gift';
+
+      document.getElementById('heroDesc').textContent = isMy
+        ? 'ဝန်ဆောင်မှုအမျိုးအစားနှင့် Package ကို ရွေးချယ်ပြီး ထပ်တိုး Add-on များ တွဲဖက်နိုင်ပါသည်။ စျေးနှုန်းကို အလိုအလျောက် တွက်ချက်ပေးပြီး Viber / Messenger / TikTok DM တွင် တစ်ချက်နှိပ် ကူးထည့်ပို့နိုင်သော Order Summary ထုတ်ပေးပါမည်။'
+        : 'Choose your service and package tier, add optional upgrades with live MMK calculation, and generate a ready-to-copy Burmese order summary for Viber, Messenger, or TikTok DM.';
+
+      document.getElementById('step1Title').textContent = isMy
+        ? 'ဝန်ဆောင်မှု အမျိုးအစား ရွေးချယ်ပါ'
+        : '1. Select Service Type';
+
+      document.getElementById('step1Sub').textContent = isMy
+        ? 'ရွေးချယ်မှုအလိုက် သက်ဆိုင်ရာ Package များ ပြောင်းလဲပြသပေးပါမည်'
+        : 'Package options update automatically based on your selection';
+
+      document.getElementById('weddingBadge').textContent = isMy ? 'ရွေးချယ်ထားသည်' : 'Selected';
+      document.getElementById('giftBadge').textContent = isMy ? 'ရွေးချယ်ထားသည်' : 'Selected';
+
+      document.getElementById('step2Title').textContent = isMy
+        ? 'Package Tier ရွေးချယ်ပါ'
+        : '2. Choose a Package Tier';
+
+      document.getElementById('step2Sub').textContent = isMy
+        ? 'စျေးနှုန်းနှင့် ပါဝင်သော Feature များကို နှိုင်းယှဉ်ရွေးချယ်နိုင်ပါသည်'
+        : 'Compare pricing and included features for your selected service';
+
+      document.getElementById('step3Title').textContent = isMy
+        ? 'ထပ်တိုး Add-on Services (Optional)'
+        : '3. Optional Add-on Services';
+
+      document.getElementById('step3Sub').textContent = isMy
+        ? 'လိုအပ်သော Add-on များကို ရွေးချယ်ပါက စုစုပေါင်းစျေးနှုန်းတွင် အလိုအလျောက် ပေါင်းထည့်ပေးပါမည်'
+        : 'Selected add-ons are automatically added to your estimated total in MMK';
+
+      document.getElementById('revisionNoteText').innerHTML = isMy
+        ? 'မှတ်ချက် — Revision ကျော်လွန်ပြင်ဆင်ခြင်း စျေးနှုန်းမှာ 5,000 – 10,000 MMK အတိုင်းအတာ ဖြစ်ပြီး ဤ Form တွက်ချက်မှုတွင် စံသတ်မှတ် <strong>5,000 MMK</strong> အဖြစ် တွက်ချက်ပြထားပါသည်။'
+        : 'Note — Extra revisions range from 5,000 – 10,000 MMK and are calculated here at the standard base rate of <strong>5,000 MMK</strong>.';
+
+      document.getElementById('step4Title').textContent = isMy
+        ? 'ဆက်သွယ်ရန် အချက်အလက် နှင့် ဖိတ်စာ/လက်ဆောင် အသေးစိတ်'
+        : '4. Contact & Event / Gift Details';
+
+      document.getElementById('step4Sub').textContent = isMy
+        ? 'အမည်နှင့် ဆက်သွယ်ရန် ဖုန်း/Viber/Messenger Link ကို မဖြစ်မနေ ဖြည့်သွင်းပေးပါ'
+        : 'Please provide your name and phone / Viber / Messenger link';
+
+      document.getElementById('labelName').textContent = isMy
+        ? 'မှာယူသူ အမည် (Customer Name)'
+        : 'Customer Name';
+
+      document.getElementById('customerName').placeholder = isMy
+        ? 'ဥပမာ — မောင်အောင် / Ko Ko / Aye Chan'
+        : 'e.g., Ko Ko / Aye Chan';
+
+      document.getElementById('labelContact').textContent = isMy
+        ? 'ဖုန်းနံပါတ် / Viber / Messenger Link'
+        : 'Phone / Viber / Messenger Link';
+
+      document.getElementById('customerContact').placeholder = isMy
+        ? 'ဥပမာ — 09xxxxxxxxx / Viber: 09... / m.me/username'
+        : 'e.g., 09xxxxxxxxx / Viber: 09... / m.me/username';
+
+      document.getElementById('labelDetails').textContent = isMy
+        ? 'ဖိတ်စာ / လက်ဆောင်ထဲ ထည့်လိုသော အချက်အလက်များ (Optional)'
+        : 'Event / Gift Details (Optional)';
+
+      document.getElementById('eventDetails').placeholder = isMy
+        ? 'စုံတွဲ/မွေးနေ့ရှင် အမည်၊ ပွဲရက်/အချိန်၊ နေရာ၊ KPay/Wave QR အချက်အလက်၊ ဆုတောင်းစာ/တောင်းပန်စာ၊ သီချင်း သို့မဟုတ် Theme စိတ်ကြိုက် မှတ်ချက်များ...'
+        : 'Couple/recipient names, date/time, venue, KPay/Wave QR details, wish/apology note, song or theme preferences...';
+
+      document.getElementById('labelMedia').textContent = isMy
+        ? 'ဓာတ်ပုံ / Video / QR ပုံ ပေးပို့မည့် နည်းလမ်း (Optional)'
+        : 'Photo / Video / QR Delivery Method (Optional)';
+
+      const selectEl = document.getElementById('mediaDelivery');
+      selectEl.options[0].text = isMy
+        ? 'Order အတည်ပြုပြီးမှ Viber / Telegram / Messenger မှ ပို့ပါမည်'
+        : 'Send via Viber / Telegram / Messenger after order confirmation';
+      selectEl.options[1].text = isMy
+        ? 'Google Drive / Cloud Link ဖြင့် မျှဝေပါမည်'
+        : 'Share via Google Drive / Cloud Link';
+      selectEl.options[2].text = isMy
+        ? 'Direct File Upload အစား Chat / Drive မှ တိုက်ရိုက် ပို့ပေးပါမည်'
+        : 'No direct upload needed — will send via Chat / Drive';
+
+      handleMediaDeliveryChange();
+
+      document.getElementById('summaryTitle').textContent = isMy ? 'စျေးနှုန်း အကျဉ်းချုပ်' : 'Price Summary';
+      document.getElementById('summaryServiceLabel').textContent = isMy ? 'ဝန်ဆောင်မှု:' : 'Service:';
+      document.getElementById('summaryPkgLabel').textContent = isMy ? 'ရွေးချယ်ထားသော Package:' : 'Selected Package:';
+      document.getElementById('summaryAddonsHeading').textContent = isMy ? 'ထပ်တိုး Add-ons:' : 'Add-ons:';
+      document.getElementById('summaryTotalLabel').textContent = isMy ? 'ခန့်မှန်း စုစုပေါင်း:' : 'Estimated Total:';
+      document.getElementById('submitBtnText').textContent = isMy ? 'Order Summary ထုတ်ယူရန်' : 'Generate Order Summary';
+      document.getElementById('summaryFootnote').textContent = isMy
+        ? 'နှိပ်ပြီးနောက် Viber / Messenger / TikTok DM တွင် တိုက်ရိုက် ကူးထည့်ပို့နိုင်သော Order Summary ထွက်လာပါမည်။'
+        : 'Generates a clean Burmese order summary ready to paste into Viber, Messenger, or TikTok DM.';
+    }
+
+    /**
+     * Update media delivery helper text.
+     */
+    function handleMediaDeliveryChange() {
+      const val = document.getElementById('mediaDelivery').value;
+      const isMy = state.lang === 'my';
+      const noteEl = document.getElementById('mediaDeliveryNote');
+
+      if (val === 'chat_after_confirm') {
+        noteEl.textContent = isMy
+          ? 'Order Confirm ဖြစ်ပြီးနောက် သတ်မှတ်ထားသော Viber / Telegram / Messenger မှတစ်ဆင့် ပုံနှင့် Video များကို လွယ်ကူစွာ ပေးပို့နိုင်ပါသည်။'
+          : 'You can send photos, videos, and QR images via Viber, Telegram, or Messenger once the order is confirmed.';
+      } else if (val === 'gdrive_link') {
+        noteEl.textContent = isMy
+          ? 'Google Drive Folder Link ကို ဖန်တီးပြီး အထက်ပါ Details အကွက်တွင် ထည့်သွင်းနိုင်ပါသည်။'
+          : 'You may paste your Google Drive or cloud folder link in the details box above.';
+      } else {
+        noteEl.textContent = isMy
+          ? 'ဤ Form တွင် ဖိုင်တိုက်ရိုက်တင်ရန် မလိုဘဲ Order Summary ပို့ပြီးနောက် Chat သို့မဟုတ် Drive မှတစ်ဆင့် တိုက်ရိုက် ပေးပို့နိုင်ပါသည်။'
+          : 'No direct file upload required here—files can be shared directly via chat or Drive after submitting.';
+      }
+    }
+
+    /**
+     * Select service type ('wedding' or 'gift') and update active styles.
+     */
+    function selectService(serviceType) {
+      state.service = serviceType;
+
+      const weddingBtn = document.getElementById('serviceWeddingBtn');
+      const giftBtn = document.getElementById('serviceGiftBtn');
+      const weddingBadge = document.getElementById('weddingBadge');
+      const giftBadge = document.getElementById('giftBadge');
+
+      if (serviceType === 'wedding') {
+        weddingBtn.className = 'text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-gold bg-goldLight/35 shadow-sm';
+        giftBtn.className = 'text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-navy/15 bg-cream/60 hover:border-rose/60';
+        weddingBadge.classList.remove('hidden');
+        giftBadge.classList.add('hidden');
+      } else {
+        giftBtn.className = 'text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-rose bg-roseLight/55 shadow-sm';
+        weddingBtn.className = 'text-left p-4 sm:p-5 rounded-2xl border-2 transition package-card border-navy/15 bg-cream/60 hover:border-gold/60';
+        giftBadge.classList.remove('hidden');
+        weddingBadge.classList.add('hidden');
+      }
+
+      renderPackages();
+      updatePriceSummary();
+    }
+
+    /**
+     * Select a specific package card for the active service.
+     */
+    function selectPackage(packageId) {
+      state.selectedPackageId[state.service] = packageId;
+      renderPackages();
+      updatePriceSummary();
+    }
+
+    /**
+     * Render dynamic package cards for the selected service.
+     */
+    function renderPackages() {
+      const container = document.getElementById('packagesContainer');
+      const pill = document.getElementById('activeCategoryPill');
+      const isMy = state.lang === 'my';
+      const serviceData = CATALOG[state.service];
+      const selectedId = state.selectedPackageId[state.service];
+      const isWedding = state.service === 'wedding';
+
+      pill.textContent = isMy ? serviceData.badgeLabelMy : serviceData.badgeLabelEn;
+      pill.className = isWedding
+        ? 'text-xs font-semibold px-3 py-1 rounded-full bg-goldLight text-navy border border-gold/40'
+        : 'text-xs font-semibold px-3 py-1 rounded-full bg-roseLight text-navy border border-rose/40';
+
+      container.innerHTML = '';
+
+      serviceData.packages.forEach((pkg) => {
+        const isSelected = pkg.id === selectedId;
+        const isBestSeller = pkg.id.endsWith('-b');
+        const pkgName = isMy ? pkg.nameMy : pkg.nameEn;
+        const pkgFeatures = isMy ? pkg.featuresMy : pkg.featuresEn;
+        const tagText = isMy ? pkg.tagMy : pkg.tagEn;
+
+        // Visual styling: highlight selected card with gold/rose border and dark navy signature accent for Best Seller
+        let cardClasses = 'package-card cursor-pointer rounded-2xl p-4 sm:p-5 border-2 relative ';
+        if (isSelected) {
+          cardClasses += isWedding
+            ? 'border-gold bg-goldLight/25 shadow-md ring-1 ring-gold/40 '
+            : 'border-rose bg-roseLight/40 shadow-md ring-1 ring-rose/40 ';
+        } else {
+          cardClasses += 'border-navy/12 bg-white hover:border-navy/30 ';
+        }
+
+        const badgeColor = isBestSeller
+          ? 'bg-navy text-gold border border-gold/40'
+          : isWedding
+          ? 'bg-goldLight text-navy'
+          : 'bg-roseLight text-rose';
+
+        const priceColor = isWedding ? 'text-navy' : 'text-navy';
+        const radioDotColor = isWedding ? 'bg-gold border-gold' : 'bg-rose border-rose';
+
+        const cardEl = document.createElement('div');
+        cardEl.className = cardClasses;
+        cardEl.setAttribute('role', 'radio');
+        cardEl.setAttribute('aria-checked', String(isSelected));
+        cardEl.setAttribute('tabindex', '0');
+        cardEl.onclick = () => selectPackage(pkg.id);
+        cardEl.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectPackage(pkg.id);
+          }
+        };
+
+        cardEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="mt-1 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+                isSelected ? radioDotColor : 'border-navy/30 bg-white'
+              }">
+                ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm sm:text-base text-navy">${pkgName}</span>
+                  ${
+                    tagText
+                      ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide ${badgeColor}">${tagText}</span>`
+                      : ''
+                  }
+                </div>
+                <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">
+                  ${pkgFeatures}
+                </p>
+              </div>
+            </div>
+            <div class="sm:text-right pl-8 sm:pl-0 shrink-0">
+              <div class="font-bold text-base sm:text-lg ${priceColor} whitespace-nowrap">
+                ${formatMMK(pkg.price)}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(cardEl);
+      });
+    }
+
+    /**
+     * Toggle an add-on checkbox state.
+     */
+    function toggleAddon(addonId) {
+      if (state.selectedAddonIds.has(addonId)) {
+        state.selectedAddonIds.delete(addonId);
+      } else {
+        state.selectedAddonIds.add(addonId);
+      }
+      renderAddons();
+      updatePriceSummary();
+    }
+
+    /**
+     * Render optional add-on checkboxes.
+     */
+    function renderAddons() {
+      const container = document.getElementById('addonsContainer');
+      const isMy = state.lang === 'my';
+      container.innerHTML = '';
+
+      ADDONS.forEach((addon) => {
+        const checked = state.selectedAddonIds.has(addon.id);
+        const title = isMy ? addon.nameMy : addon.nameEn;
+        const note = isMy ? addon.noteMy : addon.noteEn;
+
+        const row = document.createElement('label');
+        row.className = `flex items-start justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition ${
+          checked
+            ? 'border-gold bg-goldLight/25 shadow-xs'
+            : 'border-navy/12 bg-cream/45 hover:bg-cream'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-start gap-3 min-w-0">
+            <input
+              type="checkbox"
+              ${checked ? 'checked' : ''}
+              onchange="toggleAddon('${addon.id}')"
+              class="mt-1 w-4 h-4 accent-[#C59B27] rounded cursor-pointer shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="font-semibold text-xs sm:text-sm text-navy">${title}</div>
+              <div class="text-xs text-muted mt-0.5">${note}</div>
+            </div>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-navy whitespace-nowrap shrink-0">
+            +${formatMMK(addon.price)}
+          </span>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    /**
+     * Recalculate and update the sticky price summary panel.
+     */
+    function updatePriceSummary() {
+      const isMy = state.lang === 'my';
+      const activePkg = getActivePackage();
+      const selectedAddons = getSelectedAddons();
+      const addonsSum = selectedAddons.reduce((acc, item) => acc + item.price, 0);
+      const total = activePkg.price + addonsSum;
+
+      document.getElementById('summaryServiceVal').textContent =
+        state.service === 'wedding'
+          ? 'Digital Wedding Invitation (မင်္ဂလာဖိတ်စာ)'
+          : 'Birthday & Anniversary Digital Gift';
+
+      document.getElementById('summaryPkgName').textContent = isMy
+        ? activePkg.nameMy
+        : activePkg.nameEn;
+
+      document.getElementById('summaryBasePrice').textContent = formatMMK(activePkg.price);
+
+      const listEl = document.getElementById('summaryAddonsList');
+      listEl.innerHTML = '';
+
+      if (selectedAddons.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'text-white/50 italic text-xs';
+        li.textContent = isMy
+          ? 'Add-on ရွေးချယ်ထားခြင်း မရှိပါ'
+          : 'No add-ons selected';
+        listEl.appendChild(li);
+      } else {
+        selectedAddons.forEach((addon) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 text-white/90';
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'truncate';
+          labelSpan.textContent = `• ${isMy ? addon.nameMy : addon.nameEn}`;
+
+          const priceSpan = document.createElement('span');
+          priceSpan.className = 'text-gold font-semibold whitespace-nowrap';
+          priceSpan.textContent = `+${formatMMK(addon.price)}`;
+
+          li.appendChild(labelSpan);
+          li.appendChild(priceSpan);
+          listEl.appendChild(li);
+        });
+      }
+
+      document.getElementById('summaryTotalPrice').textContent = formatMMK(total);
+    }
+
+    /**
+     * Build clean Burmese order summary text for copying to Viber / Messenger / TikTok DM.
+     */
+    function buildBurmeseOrderSummary(name, contact, details, mediaMethodLabel) {
+      const activePkg = getActivePackage();
+      const selectedAddons = getSelectedAddons();
+      const addonsTotal = selectedAddons.reduce((sum, item) => sum + item.price, 0);
+      const grandTotal = activePkg.price + addonsTotal;
+
+      const serviceLabel =
+        state.service === 'wedding'
+          ? 'Digital Wedding Invitation (မင်္ဂလာဖိတ်စာ)'
+          : 'Birthday & Anniversary Digital Gift (မွေးနေ့ / နှစ်ပတ်လည် လက်ဆောင်)';
+
+      const addonsLines =
+        selectedAddons.length > 0
+          ? selectedAddons
+              .map((a) => `  - ${a.nameMy} (+${formatMMK(a.price)})`)
+              .join('\n')
+          : '  - မရှိပါ';
+
+      return [
+        '💌 ချစ်ခြင်းလက်ဆောင် (Digital Invitation & Gift Studio) — Order Summary',
+        '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+        `• ဝန်ဆောင်မှု: ${serviceLabel}`,
+        `• ရွေးချယ်ထားသော Package: ${activePkg.nameMy}`,
+        `• Package စျေးနှုန်း: ${formatMMK(activePkg.price)}`,
+        '• ထပ်တိုး Add-ons:',
+        addonsLines,
+        `• ခန့်မှန်း စုစုပေါင်း စျေးနှုန်း: ${formatMMK(grandTotal)}`,
+        '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+        `• မှာယူသူ အမည်: ${name}`,
+        `• ဆက်သွယ်ရန်: ${contact}`,
+        `• ပုံ/Video/QR ပို့မည့်နည်းလမ်း: ${mediaMethodLabel}`,
+        `• အသေးစိတ် မှတ်ချက်: ${details ? details : 'မရှိပါ'}`,
+      ].join('\n');
+    }
+
+    /**
+     * Validate required inputs and open the Order Summary modal.
+     */
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('customerName');
+      const contactInput = document.getElementById('customerContact');
+      const detailsInput = document.getElementById('eventDetails');
+      const mediaSelect = document.getElementById('mediaDelivery');
+
+      const errorName = document.getElementById('errorName');
+      const errorContact = document.getElementById('errorContact');
+
+      const nameVal = nameInput.value.trim();
+      const contactVal = contactInput.value.trim();
+      const detailsVal = detailsInput.value.trim();
+
+      let valid = true;
+
+      if (!nameVal) {
+        errorName.classList.remove('hidden');
+        nameInput.classList.add('border-rose');
+        valid = false;
+      } else {
+        errorName.classList.add('hidden');
+        nameInput.classList.remove('border-rose');
+      }
+
+      if (!contactVal) {
+        errorContact.classList.remove('hidden');
+        contactInput.classList.add('border-rose');
+        valid = false;
+      } else {
+        errorContact.classList.add('hidden');
+        contactInput.classList.remove('border-rose');
+      }
+
+      if (!valid) {
+        const firstInvalid = !nameVal ? nameInput : contactInput;
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus();
+        return;
+      }
+
+      const mediaBurmeseMap = {
+        chat_after_confirm: 'Order အတည်ပြုပြီးမှ Viber / Telegram / Messenger မှ ပို့ပါမည်',
+        gdrive_link: 'Google Drive / Cloud Link ဖြင့် မျှဝေပါမည်',
+        direct_chat_upload: 'Direct File Upload အစား Chat / Drive မှ တိုက်ရိုက် ပို့ပေးပါမည်',
+      };
+
+      const mediaLabel = mediaBurmeseMap[mediaSelect.value] || mediaSelect.options[mediaSelect.selectedIndex].text;
+      const summaryText = buildBurmeseOrderSummary(nameVal, contactVal, detailsVal, mediaLabel);
+
+      document.getElementById('generatedSummaryText').value = summaryText;
+      document.getElementById('copyStatusMsg').classList.add('hidden');
+
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * Close the Order Summary modal.
+     */
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Copy Order Summary to clipboard with fallback support for embedded frames.
+     */
+    function copyOrderSummary() {
+      const textarea = document.getElementById('generatedSummaryText');
+      const statusBox = document.getElementById('copyStatusMsg');
+      const statusText = document.getElementById('copyStatusText');
+      const isMy = state.lang === 'my';
+
+      try {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        const successful = document.execCommand('copy');
+        if (successful) {
+          statusText.textContent = isMy
+            ? 'Order Summary ကို ကူးယူပြီးပါပြီ။ Viber / Messenger / TikTok DM ထဲ Paste ချပြီး ပေးပို့နိုင်ပါသည်။'
+            : 'Order Summary copied! Paste it directly into Viber, Messenger, or TikTok DM.';
+          statusBox.className =
+            'text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl flex items-center gap-2';
+          statusBox.classList.remove('hidden');
+          return;
+        }
+      } catch (err) {
+        // Fallback handled below
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(textarea.value)
+          .then(() => {
+            statusText.textContent = isMy
+              ? 'Order Summary ကို ကူးယူပြီးပါပြီ။'
+              : 'Order Summary copied to clipboard.';
+            statusBox.className =
+              'text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl flex items-center gap-2';
+            statusBox.classList.remove('hidden');
+          })
+          .catch(() => {
+            statusText.textContent = isMy
+              ? 'အလိုအလျောက် ကူးယူ၍ မရပါ။ စာသားကို လက်ဖြင့် Select မှတ်ပြီး Copy လုပ်ပေးပါ။'
+              : 'Could not auto-copy. Please select and copy the text manually.';
+            statusBox.className =
+              'text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-xl flex items-center gap-2';
+            statusBox.classList.remove('hidden');
+          });
+      }
+    }
+
+    // Close modal when clicking outside card
+    document.getElementById('orderModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeOrderModal();
+      }
+    });
+
+    // Initialize UI on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLocalizedText();
+      renderPackages();
+      renderAddons();
+      updatePriceSummary();
+    });
+  </script>
+</body>
+</html>
